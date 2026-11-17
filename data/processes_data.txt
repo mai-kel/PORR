@@ -1,0 +1,233 @@
+
+=== BENCHMARK N=100 ===
+
+Testing Sequential...
+    - Run 1/3: 0.9607 s
+    - Run 2/3: 0.9639 s
+    - Run 3/3: 0.9681 s
+  Avg Time: 0.9642 s | Err: 2.76e-06
+
+Testing Processes...
+  Workers: 1
+    - Run 1/3: 1.4957 s
+    - Run 2/3: 1.0820 s
+    - Run 3/3: 1.0873 s
+  Time: 1.2217 s | Speedup: 0.79x | Err: 2.76e-06
+  Workers: 2
+    - Run 1/3: 0.6143 s
+    - Run 2/3: 0.6048 s
+    - Run 3/3: 0.6024 s
+  Time: 0.6072 s | Speedup: 1.59x | Err: 2.76e-06
+  Workers: 4
+    - Run 1/3: 0.4205 s
+    - Run 2/3: 0.4305 s
+    - Run 3/3: 0.4204 s
+  Time: 0.4238 s | Speedup: 2.28x | Err: 2.76e-06
+  Workers: 8
+    - Run 1/3: 0.4148 s
+    - Run 2/3: 0.4163 s
+    - Run 3/3: 0.4118 s
+  Time: 0.4143 s | Speedup: 2.33x | Err: 2.76e-06
+  Workers: 12
+    - Run 1/3: 0.5008 s
+    - Run 2/3: 0.4850 s
+    - Run 3/3: 0.4843 s
+  Time: 0.4900 s | Speedup: 1.97x | Err: 2.76e-06
+  Workers: 16
+    - Run 1/3: 0.5872 s
+    - Run 2/3: 0.6081 s
+    - Run 3/3: 0.6195 s
+  Time: 0.6050 s | Speedup: 1.59x | Err: 2.76e-06
+  Workers: 20
+    - Run 1/3: 0.6836 s
+    - Run 2/3: 0.6895 s
+    - Run 3/3: 0.7121 s
+  Time: 0.6951 s | Speedup: 1.39x | Err: 2.76e-06
+
+=== SUMMARY ===
+Workers (p)  | Time [s]        | Speedup S(n,p)
+-------------------------------------------------------
+Sequential   | 0.9642          | 1.000
+1            | 1.2217          | 0.7892
+2            | 0.6072          | 1.5880
+4            | 0.4238          | 2.2752
+8            | 0.4143          | 2.3273
+12           | 0.4900          | 1.9676
+16           | 0.6050          | 1.5938
+20           | 0.6951          | 1.3872
+Plot saved as './plots/processes/benchmark_N100.png'.
+
+=== BENCHMARK N=200 ===
+
+Testing Sequential...
+    - Run 1/3: 8.1473 s
+    - Run 2/3: 8.1165 s
+    - Run 3/3: 8.1639 s
+  Avg Time: 8.1426 s | Err: 8.74e-07
+
+Testing Processes...
+  Workers: 1
+    - Run 1/3: 8.6028 s
+    - Run 2/3: 8.5742 s
+    - Run 3/3: 8.5770 s
+  Time: 8.5847 s | Speedup: 0.95x | Err: 8.74e-07
+  Workers: 2
+    - Run 1/3: 4.5839 s
+    - Run 2/3: 4.5343 s
+    - Run 3/3: 4.5542 s
+  Time: 4.5575 s | Speedup: 1.79x | Err: 8.74e-07
+  Workers: 4
+    - Run 1/3: 2.7638 s
+    - Run 2/3: 2.7924 s
+    - Run 3/3: 2.8097 s
+  Time: 2.7886 s | Speedup: 2.92x | Err: 8.74e-07
+  Workers: 8
+    - Run 1/3: 2.4311 s
+    - Run 2/3: 2.4124 s
+    - Run 3/3: 2.4236 s
+  Time: 2.4224 s | Speedup: 3.36x | Err: 8.74e-07
+  Workers: 12
+    - Run 1/3: 2.7993 s
+    - Run 2/3: 2.7815 s
+    - Run 3/3: 2.8967 s
+  Time: 2.8259 s | Speedup: 2.88x | Err: 8.74e-07
+  Workers: 16
+    - Run 1/3: 3.5810 s
+    - Run 2/3: 3.5457 s
+    - Run 3/3: 3.4811 s
+  Time: 3.5360 s | Speedup: 2.30x | Err: 8.74e-07
+  Workers: 20
+    - Run 1/3: 3.8146 s
+    - Run 2/3: 3.7443 s
+    - Run 3/3: 3.8007 s
+  Time: 3.7866 s | Speedup: 2.15x | Err: 8.74e-07
+
+=== SUMMARY ===
+Workers (p)  | Time [s]        | Speedup S(n,p)
+-------------------------------------------------------
+Sequential   | 8.1426          | 1.000
+1            | 8.5847          | 0.9485
+2            | 4.5575          | 1.7866
+4            | 2.7886          | 2.9199
+8            | 2.4224          | 3.3614
+12           | 2.8259          | 2.8815
+16           | 3.5360          | 2.3028
+20           | 3.7866          | 2.1504
+Plot saved as './plots/processes/benchmark_N200.png'.
+
+=== BENCHMARK N=300 ===
+
+Testing Sequential...
+    - Run 1/3: 29.9346 s
+    - Run 2/3: 30.3390 s
+    - Run 3/3: 30.1119 s
+  Avg Time: 30.1285 s | Err: 1.46e-09
+
+Testing Processes...
+  Workers: 1
+    - Run 1/3: 31.3791 s
+    - Run 2/3: 31.1062 s
+    - Run 3/3: 30.8776 s
+  Time: 31.1210 s | Speedup: 0.97x | Err: 1.46e-09
+  Workers: 2
+    - Run 1/3: 16.3750 s
+    - Run 2/3: 16.3992 s
+    - Run 3/3: 16.4973 s
+  Time: 16.4238 s | Speedup: 1.83x | Err: 1.46e-09
+  Workers: 4
+    - Run 1/3: 10.0237 s
+    - Run 2/3: 10.1563 s
+    - Run 3/3: 10.1047 s
+  Time: 10.0949 s | Speedup: 2.98x | Err: 1.46e-09
+  Workers: 8
+    - Run 1/3: 8.2983 s
+    - Run 2/3: 8.4216 s
+    - Run 3/3: 8.6790 s
+  Time: 8.4663 s | Speedup: 3.56x | Err: 1.46e-09
+  Workers: 12
+    - Run 1/3: 9.8132 s
+    - Run 2/3: 9.5882 s
+    - Run 3/3: 9.2581 s
+  Time: 9.5532 s | Speedup: 3.15x | Err: 1.46e-09
+  Workers: 16
+    - Run 1/3: 10.2422 s
+    - Run 2/3: 10.4119 s
+    - Run 3/3: 10.2757 s
+  Time: 10.3099 s | Speedup: 2.92x | Err: 1.46e-09
+  Workers: 20
+    - Run 1/3: 11.6181 s
+    - Run 2/3: 11.5647 s
+    - Run 3/3: 11.6079 s
+  Time: 11.5969 s | Speedup: 2.60x | Err: 1.46e-09
+
+=== SUMMARY ===
+Workers (p)  | Time [s]        | Speedup S(n,p)
+-------------------------------------------------------
+Sequential   | 30.1285         | 1.000
+1            | 31.1210         | 0.9681
+2            | 16.4238         | 1.8344
+4            | 10.0949         | 2.9845
+8            | 8.4663          | 3.5586
+12           | 9.5532          | 3.1538
+16           | 10.3099         | 2.9223
+20           | 11.5969         | 2.5980
+Plot saved as './plots/processes/benchmark_N300.png'.
+
+=== BENCHMARK N=400 ===
+
+Testing Sequential...
+    - Run 1/3: 72.8825 s
+    - Run 2/3: 72.8637 s
+    - Run 3/3: 72.8536 s
+  Avg Time: 72.8666 s | Err: 3.06e-07
+
+Testing Processes...
+  Workers: 1
+    - Run 1/3: 74.6823 s
+    - Run 2/3: 74.7276 s
+    - Run 3/3: 75.7515 s
+  Time: 75.0538 s | Speedup: 0.97x | Err: 3.06e-07
+  Workers: 2
+    - Run 1/3: 39.3927 s
+    - Run 2/3: 39.3928 s
+    - Run 3/3: 39.4586 s
+  Time: 39.4147 s | Speedup: 1.85x | Err: 3.06e-07
+  Workers: 4
+    - Run 1/3: 22.9555 s
+    - Run 2/3: 22.9344 s
+    - Run 3/3: 22.9302 s
+  Time: 22.9400 s | Speedup: 3.18x | Err: 3.06e-07
+  Workers: 8
+    - Run 1/3: 18.0266 s
+    - Run 2/3: 18.4424 s
+    - Run 3/3: 19.1357 s
+  Time: 18.5349 s | Speedup: 3.93x | Err: 3.06e-07
+  Workers: 12
+    - Run 1/3: 20.5108 s
+    - Run 2/3: 19.8757 s
+    - Run 3/3: 20.7631 s
+  Time: 20.3832 s | Speedup: 3.57x | Err: 3.06e-07
+  Workers: 16
+    - Run 1/3: 22.3344 s
+    - Run 2/3: 22.2126 s
+    - Run 3/3: 21.8328 s
+  Time: 22.1266 s | Speedup: 3.29x | Err: 3.06e-07
+  Workers: 20
+    - Run 1/3: 24.4550 s
+    - Run 2/3: 24.3347 s
+    - Run 3/3: 24.2619 s
+  Time: 24.3505 s | Speedup: 2.99x | Err: 3.06e-07
+
+=== SUMMARY ===
+Workers (p)  | Time [s]        | Speedup S(n,p)
+-------------------------------------------------------
+Sequential   | 72.8666         | 1.000
+1            | 75.0538         | 0.9709
+2            | 39.4147         | 1.8487
+4            | 22.9400         | 3.1764
+8            | 18.5349         | 3.9313
+12           | 20.3832         | 3.5748
+16           | 22.1266         | 3.2932
+20           | 24.3505         | 2.9924
+Plot saved as './plots/processes/benchmark_N400.png'.
+Speedup plot saved as './plots/processes/speedup_processes.png'.

@@ -6,6 +6,7 @@ from collections.abc import Callable
 
 import matplotlib.pyplot as plt
 
+import processes as prc
 import sequential as seq
 import threads as thr
 from common import matrix_type
@@ -41,6 +42,18 @@ def wrap_thr_err(original: matrix_type,
                  result: matrix_type,
                  workers: int) -> float:
     return thr.get_frobenius_norm_diff(original=original,
+                                       solution=result,
+                                       workers=workers)
+
+
+def wrap_prc(matrix: matrix_type, workers: int) -> matrix_type:
+    return prc.calculate_reverse_matrix(matrix=matrix, workers=workers)
+
+
+def wrap_prc_err(original: matrix_type,
+                 result: matrix_type,
+                 workers: int) -> float:
+    return prc.get_frobenius_norm_diff(original=original,
                                        solution=result,
                                        workers=workers)
 
@@ -112,16 +125,49 @@ def create_plot(n: int,
     plt.show(block=False)
 
 
+def create_speedup_plot(speedups_by_n: dict[int, list[float]],
+                        workers_list: list[int],
+                        strategy_name: str,
+                        output_dir: str) -> None:
+    plt.figure(figsize=(10, 6))
+    for n, speedups in speedups_by_n.items():
+        plt.plot(workers_list,
+                 speedups,
+                 marker='o',
+                 linestyle='-',
+                 label=f"N={n}")
+
+    plt.axhline(y=1.0,
+                color='r',
+                linestyle='--',
+                label='Sequential (S=1)')
+
+    plt.title(label=f"Speedup S(n,p) vs workers ({strategy_name})")
+    plt.xlabel(xlabel="Workers (p)")
+    plt.ylabel(ylabel="Speedup S(n,p)")
+    plt.xticks(ticks=workers_list)
+    plt.grid(visible=True, linestyle=':', alpha=0.7)
+    plt.legend()
+
+    filename: str = f"speedup_{strategy_name.lower()}.png"
+    filepath: str = os.path.join(output_dir, filename)
+
+    plt.savefig(fname=filepath)
+    print(f"Speedup plot saved as '{filepath}'.")
+
+    plt.show(block=False)
+
+
 def run_suite(matrix_sizes: list[int],
               workers_list: list[int],
+              par_strat: ExecutorStrategy,
               runs: int = 3,
               output_dir: str = ".") -> None:
     seq_strat = ExecutorStrategy(name="Sequential",
                                  func=wrap_seq,
                                  err_func=wrap_seq_err)
-    thr_strat = ExecutorStrategy(name="Threads",
-                                 func=wrap_thr,
-                                 err_func=wrap_thr_err)
+
+    speedups_by_n: dict[int, list[float]] = {}
 
     for n in matrix_sizes:
         print(f"\n=== BENCHMARK N={n} ===")
@@ -138,22 +184,26 @@ def run_suite(matrix_sizes: list[int],
         print(f"  Avg Time: {seq_t:.4f} s | Err: {seq_err:.2e}")
 
         par_times: list[float] = []
+        par_speedups: list[float] = []
 
-        print(f"\nTesting {thr_strat.name}...")
+        print(f"\nTesting {par_strat.name}...")
         for w in workers_list:
             print(f"  Workers: {w}")
-            thr_t, thr_res = benchmark_func(func=thr_strat.func,
+            par_t, par_res = benchmark_func(func=par_strat.func,
                                             matrix=matrix,
                                             workers=w,
                                             runs=runs)
-            speedup: float = seq_t / thr_t
-            thr_err: float = thr_strat.err_func(original=matrix,
-                                                result=thr_res,
+            speedup: float = seq_t / par_t
+            par_err: float = par_strat.err_func(original=matrix,
+                                                result=par_res,
                                                 workers=w)
-            print(f"  Time: {thr_t:.4f} s | "
-                  f"Speedup: {speedup:.2f}x | Err: {thr_err:.2e}")
+            print(f"  Time: {par_t:.4f} s | "
+                  f"Speedup: {speedup:.2f}x | Err: {par_err:.2e}")
 
-            par_times.append(thr_t)
+            par_times.append(par_t)
+            par_speedups.append(speedup)
+
+        speedups_by_n[n] = par_speedups
 
         print("\n=== SUMMARY ===")
         print(f"{'Workers (p)':<12} | "
@@ -176,19 +226,29 @@ def run_suite(matrix_sizes: list[int],
                     seq_time=seq_t,
                     output_dir=output_dir)
 
+    create_speedup_plot(speedups_by_n=speedups_by_n,
+                        workers_list=workers_list,
+                        strategy_name=par_strat.name,
+                        output_dir=output_dir)
+
     # Blocking show at the very end to keep all windows alive
     plt.show()
 
 
 if __name__ == "__main__":
-    MATRICES_TO_TEST: list[int] = [50, 100, 200, 300, 400]
+    MATRICES_TO_TEST: list[int] = [100, 200, 300, 400]
     WORKERS_TO_TEST: list[int] = [1, 2, 4, 8, 12, 16, 20]
     MEASUREMENT_RUNS: int = 3
-    PLOTS_DIR: str = "./plots/threads"
+    PLOTS_DIR: str = "./plots/threads_new"
 
     os.makedirs(PLOTS_DIR, exist_ok=True)
 
+    prc_strat = ExecutorStrategy(name="Threads",
+                                 func=wrap_thr,
+                                 err_func=wrap_thr_err)
+
     run_suite(matrix_sizes=MATRICES_TO_TEST,
               workers_list=WORKERS_TO_TEST,
+              par_strat=prc_strat,
               runs=MEASUREMENT_RUNS,
               output_dir=PLOTS_DIR)
