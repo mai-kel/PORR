@@ -24,16 +24,13 @@ def multiply_matrices_worker(a: matrix_type,
                             b: matrix_type,
                             start_row: int,
                             end_row: int) -> matrix_type:
-    chunk: matrix_type = []
-    cols_b = len(b[0])
-    cols_a = len(a[0])
+    chunk = [[0 for _ in range(len(b[0]))] for _ in range(end_row - start_row)]
     for i in range(start_row, end_row):
-        row = [0.0] * cols_b
-        for k in range(cols_a):
+        local_i = i - start_row
+        for k in range(len(a[0])):
             r = a[i][k]
-            for j in range(cols_b):
-                row[j] += r * b[k][j]
-        chunk.append(row)
+            for j in range(len(b[0])):
+                chunk[local_i][j] += r * b[k][j]
     return chunk
 
 
