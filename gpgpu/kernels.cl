@@ -29,3 +29,23 @@ __kernel void row_diff_squares(__global const double *x, __global const double *
     }
     row_sums[i] = sum;
 }
+
+// one work-item sums x^2 over one row; all rows together give tr(A^T * A)
+__kernel void row_squares(__global const double *x,
+                          __global double *row_sums, const int n)
+{
+    const int i = get_global_id(0);
+    double sum = 0.0;
+    for (int j = 0; j < n; j++)
+        sum += x[i * n + j] * x[i * n + j];
+    row_sums[i] = sum;
+}
+
+// B0 = A^T / trace
+__kernel void first_approximation(__global const double *a, __global double *b,
+                                  const double trace, const int n)
+{
+    const int i = get_global_id(0);
+    const int j = get_global_id(1);
+    b[i * n + j] = a[j * n + i] / trace;
+}
